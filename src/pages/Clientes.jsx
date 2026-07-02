@@ -5,30 +5,65 @@ import MainLayout from "../layout/MainLayout/MainLayout";
 import Button from "../ui/Button/Button";
 import PageHeader from "../ui/PageHeader/PageHeader";
 import SearchBar from "../ui/SearchBar/SearchBar";
-import Table from "../ui/Table/Table";
 import EmptyState from "../ui/EmptyState/EmptyState";
 import Modal from "../ui/Modal/Modal";
+
 import ClienteForm from "../features/clientes/components/ClienteForm";
+import ClienteTable from "../features/clientes/components/ClienteTable";
 
 import useClientes from "../features/clientes/hooks/useClientes";
 
 function Clientes() {
   const [buscar, setBuscar] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
-const {
-  clientes,
-  agregarCliente,
-} = useClientes();
+  const [clienteEditar, setClienteEditar] = useState(null);
+
+  const {
+    clientes,
+    agregarCliente,
+    editarCliente,
+    borrarCliente,
+  } = useClientes();
+
   const clientesFiltrados = clientes.filter((cliente) =>
-    cliente.nombre.toLowerCase().includes(buscar.toLowerCase())
+    cliente.nombre
+      .toLowerCase()
+      .includes(buscar.toLowerCase())
   );
 
-  const columns = [
-    { key: "nombre", title: "Nombre" },
-    { key: "telefono", title: "Teléfono" },
-    { key: "correo", title: "Correo" },
-    { key: "direccion", title: "Dirección" },
-  ];
+  const abrirNuevoCliente = () => {
+    setClienteEditar(null);
+    setModalOpen(true);
+  };
+
+  const abrirEditarCliente = (cliente) => {
+    setClienteEditar(cliente);
+    setModalOpen(true);
+  };
+
+  const eliminarCliente = (id) => {
+    const confirmar = window.confirm(
+      "¿Desea eliminar este cliente?"
+    );
+
+    if (!confirmar) return;
+
+    borrarCliente(id);
+  };
+
+  const guardarCliente = (cliente) => {
+    if (clienteEditar) {
+      editarCliente({
+        ...clienteEditar,
+        ...cliente,
+      });
+    } else {
+      agregarCliente(cliente);
+    }
+
+    setModalOpen(false);
+    setClienteEditar(null);
+  };
 
   return (
     <MainLayout>
@@ -37,7 +72,7 @@ const {
           title="Clientes"
           subtitle="Administra tus clientes."
           actions={
-            <Button onClick={() => setModalOpen(true)}>
+            <Button onClick={abrirNuevoCliente}>
               + Nuevo Cliente
             </Button>
           }
@@ -45,7 +80,9 @@ const {
 
         <SearchBar
           value={buscar}
-          onChange={(e) => setBuscar(e.target.value)}
+          onChange={(e) =>
+            setBuscar(e.target.value)
+          }
           placeholder="Buscar cliente..."
         />
 
@@ -55,23 +92,35 @@ const {
             message="Presiona 'Nuevo Cliente' para registrar el primero."
           />
         ) : (
-          <Table columns={columns} data={clientesFiltrados} />
+          <ClienteTable
+            clientes={clientesFiltrados}
+            onEditar={abrirEditarCliente}
+            onEliminar={eliminarCliente}
+          />
         )}
       </div>
 
       <Modal
-  open={modalOpen}
-  title="Nuevo Cliente"
-  onClose={() => setModalOpen(false)}
->
-  <ClienteForm
-    onGuardar={(cliente) => {
-      crear(cliente);
-      setModalOpen(false);
-    }}
-    onCancelar={() => setModalOpen(false)}
-  />
-</Modal>
+        open={modalOpen}
+        title={
+          clienteEditar
+            ? "Editar Cliente"
+            : "Nuevo Cliente"
+        }
+        onClose={() => {
+          setModalOpen(false);
+          setClienteEditar(null);
+        }}
+      >
+        <ClienteForm
+          cliente={clienteEditar}
+          onGuardar={guardarCliente}
+          onCancelar={() => {
+            setModalOpen(false);
+            setClienteEditar(null);
+          }}
+        />
+      </Modal>
     </MainLayout>
   );
 }

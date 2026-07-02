@@ -53,12 +53,13 @@ function DataTable({
               ))}
 
               {actions && (
-
-                <td
-  className={styles.actions}
-  data-label="Acciones"
-></td>
-              )}
+  <td
+    className={styles.actions}
+    data-label="Acciones"
+  >
+    {actions(row)}
+  </td>
+)}
 
             </tr>
 
