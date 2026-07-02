@@ -1,0 +1,21 @@
+.container{
+    display:flex;
+    gap:16px;
+    margin:20px 0;
+    flex-wrap:wrap;
+}
+
+.container input,
+.container select{
+    padding:10px 14px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    min-width:220px;
+    font-size:14px;
+}
+
+.container input:focus,
+.container select:focus{
+    outline:none;
+    border-color:#2563eb;
+}

@@ -1,0 +1,23 @@
+.container{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+margin-bottom:20px;
+
+}
+
+select{
+
+padding:12px;
+
+border-radius:10px;
+
+border:1px solid #D1D5DB;
+
+font-size:15px;
+
+}

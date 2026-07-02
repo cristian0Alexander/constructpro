@@ -1,0 +1,102 @@
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+    height:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#cfd4dc;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#b3bac5;
+}
+
+/* ===========================
+   Selección
+=========================== */
+
+::selection{
+    background:rgba(37,99,235,.2);
+}
+
+/* ===========================
+   Contenedor General
+=========================== */
+
+.container{
+    width:min(1400px,100%);
+    margin:auto;
+}
+
+/* ===========================
+   Tarjetas
+=========================== */
+
+.card{
+    background:var(--surface);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow-sm);
+
+    padding:20px;
+}
+
+/* ===========================
+   Títulos
+=========================== */
+
+h1{
+    font-size:32px;
+    font-weight:700;
+}
+
+h2{
+    font-size:24px;
+    font-weight:600;
+}
+
+h3{
+    font-size:20px;
+    font-weight:600;
+}
+
+p{
+    color:var(--text-light);
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:10px 14px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    background:white;
+
+    transition:.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
